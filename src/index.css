@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════
+   AIRWAYS TRANSIT SERVICES
+   Theme: Navy Blue + Orange Accent
+═══════════════════════════════════════════════ */
+
+:root {
+  --navy-950:  #060d1f;
+  --navy-900:  #0d1b3e;
+  --navy-800:  #1a2f5a;
+  --navy-700:  #1e3a8a;
+  --navy-600:  #1d4ed8;
+  --navy-500:  #2563eb;
+  --navy-100:  #dbeafe;
+  --navy-50:   #eff6ff;
+  --orange-600: #ea580c;
+  --orange-500: #f97316;
+  --orange-400: #fb923c;
+  --orange-100: #ffedd5;
+  --orange-50:  #fff7ed;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: #eef2f7;
+  color: #0d1b3e;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #dbeafe; }
+::-webkit-scrollbar-thumb { background: #fb923c; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #ea580c; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-14px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.anim-fade-up  { animation: fadeUp      0.38s ease both; }
+.anim-fade-in  { animation: fadeIn      0.30s ease both; }
+.anim-slide-in { animation: slideInLeft 0.32s ease both; }
+.anim-scale-in { animation: scaleIn     0.28s ease both; }
+
+.tr-hover:hover { background-color: #fff7ed !important; cursor: pointer; }
+.font-mono-custom { font-family: 'DM Mono', monospace; }
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f97316' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px !important;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #f97316 !important;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+}
+
+button:active { transform: scale(0.97); }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .print-challan { box-shadow: none !important; border: 2px solid #0d1b3e !important; }
+}
