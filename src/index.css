@@ -4,25 +4,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ═══════════════════════════════════════════════
-   AIRWAYS TRANSIT SERVICES
-   Theme: Navy Blue + Orange Accent
-═══════════════════════════════════════════════ */
-
 :root {
-  --navy-950:  #060d1f;
-  --navy-900:  #0d1b3e;
-  --navy-800:  #1a2f5a;
-  --navy-700:  #1e3a8a;
-  --navy-600:  #1d4ed8;
-  --navy-500:  #2563eb;
-  --navy-100:  #dbeafe;
-  --navy-50:   #eff6ff;
-  --orange-600: #ea580c;
-  --orange-500: #f97316;
-  --orange-400: #fb923c;
-  --orange-100: #ffedd5;
-  --orange-50:  #fff7ed;
+  --navy: #0d1b3e;
+  --navy-light: #1a2f5a;
+  --navy-mid: #1d4ed8;
+  --gold: #f59e0b;
+  --gold-light: #fbbf24;
+  --gold-dark: #d97706;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,42 +18,66 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  background-color: #eef2f7;
+  background-color: #f0f4f8;
   color: #0d1b3e;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Animated gradient background */
+.page-bg {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top left, #dbeafe 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, #fef3c7 0%, transparent 50%),
+    linear-gradient(135deg, #f0f4f8 0%, #e8eef7 50%, #fef9ec 100%);
+}
+
 ::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #dbeafe; }
-::-webkit-scrollbar-thumb { background: #fb923c; border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: #ea580c; }
+::-webkit-scrollbar-track { background: #e2e8f0; }
+::-webkit-scrollbar-thumb { background: #f59e0b; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #d97706; }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes fadeIn {
-  from { opacity: 0; } to { opacity: 1; }
-}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-14px); }
+  from { opacity: 0; transform: translateX(-16px); }
   to   { opacity: 1; transform: translateX(0); }
 }
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.96); }
-  to   { opacity: 1; transform: scale(1); }
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.3); }
+  50%       { box-shadow: 0 0 0 8px rgba(245,158,11,0); }
 }
 
-.anim-fade-up  { animation: fadeUp      0.38s ease both; }
-.anim-fade-in  { animation: fadeIn      0.30s ease both; }
-.anim-slide-in { animation: slideInLeft 0.32s ease both; }
-.anim-scale-in { animation: scaleIn     0.28s ease both; }
+.anim-fade-up  { animation: fadeUp      0.4s ease both; }
+.anim-fade-in  { animation: fadeIn      0.3s ease both; }
+.anim-slide-in { animation: slideInLeft 0.35s ease both; }
+.anim-float    { animation: float 3s ease-in-out infinite; }
 
-.tr-hover:hover { background-color: #fff7ed !important; cursor: pointer; }
+.tr-hover:hover { background-color: #fef3c7 !important; cursor: pointer; }
 .font-mono-custom { font-family: 'DM Mono', monospace; }
 
+/* Card with border */
+.form-card {
+  background: white;
+  border-radius: 20px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 2px 12px rgba(13,27,62,0.06);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-card:hover {
+  border-color: #bfdbfe;
+  box-shadow: 0 4px 20px rgba(13,27,62,0.10);
+}
+
 select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f97316' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   padding-right: 36px !important;
@@ -75,14 +87,39 @@ select {
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: #f97316 !important;
-  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.15) !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245,158,11,0.15) !important;
 }
 
 button:active { transform: scale(0.97); }
 
+/* ── Challan Print: Black & White ────────────── */
 @media print {
   .no-print { display: none !important; }
   body { background: white !important; }
-  .print-challan { box-shadow: none !important; border: 2px solid #0d1b3e !important; }
+  .print-challan {
+    box-shadow: none !important;
+    border: 2px solid #000 !important;
+    color: #000 !important;
+    background: white !important;
+  }
+  .challan-header-print {
+    background: #000 !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .challan-section-head-print {
+    background: #e5e5e5 !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .challan-footer-print {
+    background: #000 !important;
+    color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  * { color: #000 !important; }
 }
