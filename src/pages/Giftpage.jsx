@@ -5,7 +5,7 @@ import { Inp, PrimaryBtn, OutlineBtn, Icons } from '../components/UI'
 const emptyItem = () => ({
   description: '',
   qty: '',   
-  unit_value: '',
+  unit_value: '', 
 })
 
 export default function GiftPage({ form, onSave, onBack }) {
