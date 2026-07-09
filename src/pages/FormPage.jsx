@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar'
 import { SectionTitle, Inp, Sel, PrimaryBtn, OutlineBtn, Icons } from '../components/UI'
 import { AGENTS, ORIGINS, COUNTRIES, PAYMENT_MODES, INVOICE_TYPES, DOCS_TYPES } from '../constants'
 import { emptyForm } from '../utils'
-import GiftPage from './GiftPage'
+import GiftPage from './GiftPage' 
 
 export default function FormPage({ initial, onSubmit, onCancel }) {
   // useRef ensures emptyForm() is called ONCE even in React StrictMode

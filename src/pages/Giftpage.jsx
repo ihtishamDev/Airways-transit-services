@@ -4,7 +4,7 @@ import { Inp, PrimaryBtn, OutlineBtn, Icons } from '../components/UI'
 
 const emptyItem = () => ({
   description: '',
-  qty: '',
+  qty: '',   
   unit_value: '',
 })
 
