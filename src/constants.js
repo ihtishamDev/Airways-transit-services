@@ -9,7 +9,7 @@ export const COMPANY = {
 export const AGENTS = ["DHL", "TCS", "FedEx", "UPS", "Leopards", "M&P", "TRAX"]
 
 export const ORIGINS = [
-  "Lahore", "Karachi", "Islamabad",
+  "Lahore", "Karachi", "Islamabad", 
   "Peshawar", "Quetta", "Multan", "Faisalabad",
 ]
 
